@@ -1,0 +1,16 @@
+name: Build Comfort X
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p dist
+          (cd behavior_pack && zip -qr ../dist/Comfort-BP.mcpack .)
+          (cd resource_pack && zip -qr ../dist/Comfort-RP.mcpack .)
+          (cd dist && zip -q Comfort-X-1.0.mcaddon Comfort-BP.mcpack Comfort-RP.mcpack)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Comfort-X-1.0
+          path: dist/Comfort-X-1.0.mcaddon
